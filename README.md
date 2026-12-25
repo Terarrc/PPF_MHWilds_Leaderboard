@@ -1,6 +1,7 @@
-How to install :
+# How to install
 Simply put the all the files in MHWilds' root folder : "Steam/steamapps/common/MonsterHunterWilds/"
 
+# Mod function
 This mod uses one regular LUA script mod to create a Json after the last monster of a quest is defeated.
 Most of this code is directly adapted from Wesslen's Record Keeper mod : https://www.nexusmods.com/monsterhunterwilds/mods/1921
 
