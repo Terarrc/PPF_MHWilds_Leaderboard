@@ -113,6 +113,18 @@ local function getPlayerNameFromInfo(playerInfo)
 	return playerName
 end
 
+local function getPlayerPrimaryWeaponFromInfo(playerInfo)
+	local playerChar = playerInfo:get_Character()
+	local playerWeapon = playerChar:get_Weapon()
+	return playerWeapon
+end
+
+local function getPlayerSecondaryWeaponFromInfo(playerInfo)
+	local playerChar = playerInfo:get_Character()
+	local playerWeapon = playerChar:get_ReserveWeapon()
+	return playerWeapon
+end
+
 local function getEnemyId4(e)
 	if type(e) == 'table' then
 		return e.difficulty .. '+' .. e.id .. 'R' .. e.role .. 'L' .. e.legendary
@@ -164,6 +176,7 @@ local function getQuestDirector() -- Get QuestDirector from MissionManager
 	return missionManager and missionManager:get_QuestDirector()
 end
 
+
 local function collectQuestInfo(allowQuestless, questData) -- Collect every info on the current quest
 
     local quest = {} -- general variable where all the data is stored
@@ -175,10 +188,6 @@ local function collectQuestInfo(allowQuestless, questData) -- Collect every info
 	if not questData and not allowQuestless then return end
 
 	local playerManager = getPlayerManager()
-	local masterPlayer = playerManager and playerManager:getMasterPlayer()
-	if masterPlayer and not masterPlayer:get_Valid() then masterPlayer = nil end
-	local playerCharacter = masterPlayer and masterPlayer:get_Character()
-	if not playerCharacter then return end
 
 	if questData then
 		local enemyIds = questData:getTargetEmId()
@@ -214,31 +223,28 @@ local function collectQuestInfo(allowQuestless, questData) -- Collect every info
 	end
 
 	local players = nil
+	local weapons = nil
 	local numPlayers = playerManager and playerManager:get_InstancedPlayerNum() or 0
 	for i = 0, numPlayers - 1 do
-		local instancedPlayer = playerManager:getInstancedPlayer(i)
+		local instancedPlayer = playerManager:getInstancedPlayer(i) -- getInstancedPlayer and getMasterPlayer both return app.cPlayerManageInfo
 		local name = getPlayerNameFromInfo(instancedPlayer)
 		players = players and (players .. "," .. name) or name
-	end
-	quest.players = players
+	
+		-- weapon
+		local primaryWeapon = getPlayerPrimaryWeaponFromInfo(instancedPlayer)
+		local secondaryWeapon = getPlayerSecondaryWeaponFromInfo(instancedPlayer)
 
-	local primaryWeapon = playerCharacter:get_Weapon()
-	local secondaryWeapon = playerCharacter:get_ReserveWeapon()
+		local primaryType = primaryWeapon and tonumber(primaryWeapon._WpType)
+		local secondaryType = secondaryWeapon and tonumber(secondaryWeapon._WpType)
 
-	local primaryType = primaryWeapon and tonumber(primaryWeapon._WpType)
-	local secondaryType = secondaryWeapon and tonumber(secondaryWeapon._WpType)
+		local primary = weaponTypesByIndex[primaryType]
+		local secondary = weaponTypesByIndex[secondaryType]
 
-	local primary = weaponTypesByIndex[primaryType]
-	local secondary = weaponTypesByIndex[secondaryType]
-
-	local weapons = nil
-	if primary then
-		weapons = primary.id
-	end
-	if secondary and primary ~= secondary then
+		weapons = weapons and (weapons .. "," .. primary.id) or primary.id
 		weapons = weapons and (weapons .. "," .. secondary.id) or secondary.id
 	end
-	quest.weapons = weapons -- Only main player weapon for now, find a way to get all players weapons in the future.
+	quest.players = players
+	quest.weapons = weapons
 
 	return quest
 end
