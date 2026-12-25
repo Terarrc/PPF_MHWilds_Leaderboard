@@ -1,0 +1,42 @@
+{
+    "aim_mode_switch": 0,
+    "bowgun_ammo": {
+        "0:1208:12:81": {
+            "adhesive": true,
+            "rail": true
+        },
+        "0:1236:12:81": {
+            "adhesive": true,
+            "rail": true
+        }
+    },
+    "bracer_level": 1,
+    "cb_ctrl": 0,
+    "cluster_bomb": 0,
+    "enabled": false,
+    "evade_input": 0,
+    "floating_text_size": 1,
+    "gunner_gauge_display": 1,
+    "hb_reload": 0,
+    "health_stamina_display": 0,
+    "hint_boosted_shown": 3,
+    "hint_stocks_shown": 3,
+    "hud_display": 1,
+    "hud_size": 1,
+    "key_boost_action": "Z",
+    "key_boost_action_2": false,
+    "key_boost_toggle": "G",
+    "key_boost_toggle_2": false,
+    "locale_effects": false,
+    "mantle_shortcut": 0,
+    "pad_boost_action": 1168,
+    "pad_boost_toggle": 12288,
+    "radial_editor": 0,
+    "radial_speed": 0,
+    "reload_on_draw": 0,
+    "reward_cursor": 0,
+    "seikret_weapon_switch": 1,
+    "skill_notice": 1,
+    "target_focus": 0,
+    "weapon_switch_notice": 0
+}

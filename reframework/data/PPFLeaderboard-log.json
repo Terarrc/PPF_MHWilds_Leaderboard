@@ -1,0 +1,15 @@
+{
+    "quest": {
+        "id": 78,
+        "level": 1,
+        "method": "Slay",
+        "monsters": {
+            "EM0153_00_0": "Quematrice"
+        },
+        "players": "Akagi",
+        "time": 48.836753845214844,
+        "title": "Fire Starter",
+        "type": 2,
+        "weapons": "CB"
+    }
+}
