@@ -8,7 +8,7 @@ using REFrameworkNET.Attributes;
 
 public class JsonFileSender {
     private static readonly HttpClient _http = new HttpClient();
-    private static readonly string EndpointUrl = "https://panel.les-papeufieres.ch:3443/api/hunts";
+    private static readonly string EndpointUrl = "https://api.les-papeufieres.ch:3443/api/hunts";
     private static readonly string JsonFilePath = Path.Combine(AppContext.BaseDirectory, "reframework", "data", "PPFLeaderboard-log.json");
 
     [PluginEntryPoint]
