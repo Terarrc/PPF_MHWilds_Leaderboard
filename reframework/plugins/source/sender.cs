@@ -7,7 +7,6 @@ using REFrameworkNET;
 using REFrameworkNET.Attributes;
 
 public class JsonFileSender {
-    private static readonly HttpClient _http = new HttpClient();
     private static readonly string EndpointUrl = "https://api.les-papeufieres.ch:3443/api/hunts";
     private static readonly string JsonFilePath = Path.Combine(AppContext.BaseDirectory, "reframework", "data", "PPFLeaderboard-log.json");
 
@@ -24,7 +23,10 @@ public class JsonFileSender {
     }
 
     public static async Task SendJsonFileAsync() {
-        try {
+        try 
+        {
+            HttpClient _http = new HttpClient();
+
             if (!File.Exists(JsonFilePath)) {
                 API.LogError($"[JsonFileSender] File not found: {JsonFilePath}");
                 return;
@@ -41,7 +43,9 @@ public class JsonFileSender {
             HttpResponseMessage response = await _http.PostAsync(EndpointUrl, content);
 
             API.LogInfo($"[JsonFileSender] Sent JSON -> HTTP {(int)response.StatusCode}");
-        } catch (Exception ex) {
+        } 
+        catch (Exception ex) 
+        {
             API.LogError($"[JsonFileSender] Failed to send JSON: {ex.Message}");
         }
     }
