@@ -55,6 +55,7 @@ function makeEnumTables(enumTypeName)
 	end
 	return valueToName, nameToValue
 end
+
 local enemyIdToName, enemyNameToId = makeEnumTables("app.EnemyDef.ID")
 local missionTypeIdToName, missionTypeNameToId = makeEnumTables("app.MissionTypeList.TYPE")
 local enemyStateIdToName, enemyStateNameToId = makeEnumTables("app.cQuestDirector.EM_STATE")
@@ -176,7 +177,6 @@ local function getQuestDirector() -- Get QuestDirector from MissionManager
 	return missionManager and missionManager:get_QuestDirector()
 end
 
-
 local function collectQuestInfo(allowQuestless, questData) -- Collect every info on the current quest
 
     local quest = {} -- general variable where all the data is stored
@@ -194,9 +194,8 @@ local function collectQuestInfo(allowQuestless, questData) -- Collect every info
 		local roleIds = questData:getTargetEmRoleId()
 		local legendaryIds = questData:getTargetEmLegendaryId()
 		local difficultyGrades = questData:getTargetEmDifficulityGrade()
-	
+		
 		local enemyNames = {}
-		local enemies = {}
 		if enemyIds then
 			for i = 0, enemyIds:get_Count() - 1 do
 				local emid = enemyIds:get_Item(i)
@@ -205,10 +204,9 @@ local function collectQuestInfo(allowQuestless, questData) -- Collect every info
 				local difficulty = difficultyGrades:get_Item(i)
 	
 				local id4 = difficulty .. '+' .. emid .. 'R' .. roleid .. 'L' .. legendaryid
-				enemyNames[enemyIdToName[emid]] = getEnemyName(id4)
+				enemyNames[enemyIdToName[emid] .. "_target_" .. (i + 1)] = getEnemyName(id4)
 			end
 		end
-		
         quest.monsters = enemyNames
         quest.id = questData:get_MissionId()
 		quest.title = questData and resolveGuiMsg(questData:get_TitleText(), enemyNames)
